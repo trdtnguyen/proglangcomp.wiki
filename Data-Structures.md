@@ -8,6 +8,7 @@
 * Python support many useful built-in functions to work with List: `len()`, `sort()`, `append()`, `insert()`, `pop()`, `del()`.
 * Items in List could in different types
 * List is mutable (i.e., items could be changed in-place)
+* Every collection type could be converted to list
 
 ```python
 >>> L = [123, 'abc', {"key": "value"}]
@@ -53,6 +54,20 @@ True
 >> 5 in A
 False
 ```
+### Convert collection to list
+```python
+str = "This is string"
+tuple = (1, 2, 3, 4, 5)
+set = {1, 2, 3, 4, 5}
+coll = {"key1": "val1", "key2":"val2", "key3":"val3"}
+
+arr_str = list(str) 
+arr_tuple = list(tuple)
+arr_set = list(set)
+arr_coll_key = list(coll.keys())
+arr_coll_val = list(coll.values())
+```
+
 *** Python Tuple***
 
 * Python supports a special data structure similar to List called Tuple. Init a tuple using `( )`
