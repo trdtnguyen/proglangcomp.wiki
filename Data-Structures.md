@@ -98,7 +98,9 @@ for k, v in D.items():
 ```
 * Sorting
 Use `sorted()` function that returns a List of sorted tuple.
-Sort by key:
+
+***Sort by key v.s. by value:***
+The default sorted() function on items() is sorted by key and return a List of tuples:
 ```python
 >>>D = {"key1": 2, "key3": 5, "key2":1, "key4":4}
 >>> S = sorted(D.items())
@@ -110,6 +112,11 @@ Sort by key:
 ('key1', 2)
 >>> S[1][1] # access to value of an item in sorted list
 2
+```
+To sort by value, assign lambda function to key parameter in sorted() function
+```python
+>>> S2 = sorted(D.items(), key=lambda x: x[1], reverse = True) # Sorted by value
+[('key3', 1), ('key1', 3), ('key2', 4)]
 ```
 ## Ruby
 ## Javascript
