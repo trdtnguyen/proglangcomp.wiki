@@ -99,7 +99,7 @@ L2 = ["Hello", 123, "World", 4.56]
 
 str1 = ''.join(L1) # "HelloWorld"
 str2 = ' '.join(L1) # "Hello World"
-str3 = ' '.join(L2) # Error because int and float casting error to str
+str3 = ' '.join(L2) # Error because join only works with str. We should convert int and float to str as the next command
 str4 = ' '.join( map(str, L2) ) #Ok! 'Hello 123 World 4.56'
 ```
 # Ruby
