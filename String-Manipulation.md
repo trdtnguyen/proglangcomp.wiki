@@ -102,5 +102,12 @@ str2 = ' '.join(L1) # "Hello World"
 str3 = ' '.join(L2) # Error because join only works with str. We should convert int and float to str as the next command
 str4 = ' '.join( map(str, L2) ) #Ok! 'Hello 123 World 4.56'
 ```
+### Get ASCII code from char
+```python
+>>> ord('a')
+97
+>>> chr(97)
+'a'
+```
 # Ruby
 # Javascript
