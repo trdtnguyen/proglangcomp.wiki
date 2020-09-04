@@ -2,6 +2,106 @@
 # C++
 # C#
 # Java
+List of manipulation functions:
+
+functions | description
+---------------- | ------
+length() | length of string
+concat(String) | concat a string and return the concated result
+char charAt(int index) |
+String substring(int beginIndex, int endIndex) |Return the substring from `beginIndex` to `endIndex - 1`. If `endIndex` is absent, get to the end of string.
+String[] split(String regex) | Searches for a match as specified by the string argument (which contains a regular expression) and splits this string into an array of strings accordingly. The optional integer argument specifies the maximum size of the returned array. Regular expressions are covered in the lesson titled "Regular Expressions."
+String[] split(String regex, int limit) |
+CharSequence subSequence(int beginIndex, int endIndex) | Returns a new character sequence constructed from beginIndex index up until endIndex - 1.
+String trim() | Returns a copy of this string with leading and trailing white space removed.
+String toLowerCase() |
+String toUpperCase() |
+
+
+### Get characters and substring by index
+Use `charAt()` and `substring()`
+```
+String substring(int beginIndex, int endIndex)
+```
+Return the substring from `beginIndex` to `endIndex - 1`. If `endIndex` is absent, get to the end of string.
+
+```java
+String str = "Hello world!"; 
+char aChar = str.charAt(2);
+String substr = str.substring(1, 3);
+```
+
+### Searching
+
+functions | description
+---------------- | ------
+int indexOf(int ch)| Returns the index of the first occurrence of the specified character.
+int lastIndexOf(int ch) | Returns the index of the last occurrence of the specified character.
+int indexOf(int ch, int fromIndex) |
+int lastIndexOf(int ch, int fromIndex)|
+int indexOf(String str) | Returns the index of the ***first*** occurrence of the specified substring.
+int lastIndexOf(String str) |  Returns the index of the ***last*** occurrence of the specified substring.
+int indexOf(String str, int fromIndex) |
+int lastIndexOf(String str, int fromIndex) |
+boolean contains(CharSequence s) |Returns true if the string contains the specified character sequence.
+
+### Replacing Characters and Substrings into a String
+
+functions | description
+---------------- | ------
+String replace(char oldChar, char newChar) | Returns a new string resulting from replacing all occurrences of oldChar in this string with newChar.
+String replace(CharSequence target, CharSequence replacement)	| Replaces each substring of this string that matches the literal target sequence with the specified literal replacement sequence.
+String replaceAll(String regex, String replacement) | Replaces each substring of this string that matches the given regular expression with the given replacement.
+String replaceFirst(String regex, String replacement) | Replaces the first substring of this string that matches the given regular expression with the given replacement.
+
+### Reverse String 
+Use for loop
+```java
+import java.util.Scanner;
+ 
+public class ReverseString
+{
+ public static void main(String[] args)
+ {
+ System.out.println("Enter string to reverse:");
+ 
+ Scanner read = new Scanner(System.in);
+ String str = read.nextLine();
+ String reverse = "";
+ 
+ 
+ for(int i = str.length() - 1; i >= 0; i--)
+ {
+ reverse = reverse + str.charAt(i);
+ }
+ 
+ System.out.println("Reversed string is:");
+ System.out.println(reverse);
+ }
+}
+```
+
+Use StringBuilder
+```java
+import java.util.Scanner;
+ 
+public class ReverseString
+{
+ public static void main(String[] args)
+ {
+ System.out.println("Enter string to reverse:");
+ 
+ Scanner read = new Scanner(System.in);
+ String str = read.nextLine();
+ 
+ StringBuilder sb = new StringBuilder(str);
+ 
+ System.out.println("Reversed string is:");
+ System.out.println(sb.reverse().toString());
+ }
+}
+```
+
 # Python
 * string in Python is immutable. You should create another instance to keep the return result while manipulating string.
 ### Input
