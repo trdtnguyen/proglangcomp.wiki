@@ -103,5 +103,59 @@ int main(int argc, char** argv) {
 ## C#
 ## Java
 ## Python
+
+Using `readlines()`
+```python
+file1 = open('myfile.txt', 'r') 
+Lines = file1.readlines() 
+  
+count = 0
+# Strips the newline character 
+for line in Lines: 
+print("Line{}: {}".format(count, line.strip())) 
+```
+
+Using `readline()`
+```python
+file1 = open('myfile.txt', 'r') 
+count = 0
+  
+while True: 
+    count += 1
+  
+    # Get next line from file 
+    line = file1.readline() 
+  
+    # if line is empty 
+    # end of file is reached 
+    if not line: 
+        break
+    print("Line{}: {}".format(count, line.strip())) 
+  
+file1.close() 
+```
+
+Use for loop
+```python
+# Opening file 
+file1 = open('myfile.txt', 'r') 
+count = 0
+  
+# Using for loop 
+print("Using for loop") 
+for line in file1: 
+    count += 1
+    print("Line{}: {}".format(count, line.strip())) 
+  
+```
+Write to file
+```python
+L = ["Hello\n", "how\n", "are\n", "you?\n"] 
+  
+# Writing to a file 
+file1 = open('myfile.txt', 'w') 
+file1.writelines((L)) 
+file1.close() 
+```
 ## Ruby
 ## Javascript
