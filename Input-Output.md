@@ -42,6 +42,43 @@ public static void main(String[] args){
 ```
 
 ## Python
+* print() make a new line at the end as default. To make a new line in the middle of the text, use `\n`.
+```pytnon
+print('a')
+print('b \n c')
+```
+Result
+```
+a
+b 
+c
+```
+* Using string modulo (%)
+```python
+>>> print ("int value: %2d, float value: %5.2f" %(123, 123.456))
+int value: 123, float value: 123.46
+```
+* Using string.format()
+```python
+int_val = 123
+float_val = 123.456
+s_val = 'string_test'
+print('val1 is: {} val2 is: {}'.format(int_val, s_val))
+print('val1 is: {0} val2 is: {1}'.format(int_val, s_val))
+print('val1 is: {1} val2 is: {0}'.format(int_val, s_val))
+```
+Result
+```
+val1 is: 123 val2 is: string_test
+val1 is: 123 val2 is: string_test
+val1 is: string_test val2 is: 123
+```
+* Align string
+```python
+s_val = 'string_test'
+print(s_val.center(40,'#'))
+
+```
 ## Ruby
 ## Javascript
 
