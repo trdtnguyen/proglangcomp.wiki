@@ -3,12 +3,32 @@
 ## C++
 ## C#
 ## Java
+* Java use `Vector` and `ArrayList` to represent arrays.
+* Both `Vector` and `ArrayList` implement array in their cores and are flexible size array.
+* Both are mutable.
+* The key difference between them is the way each increase size when become full. `Vector` increases double current size ***synchronizely*** while `ArrayList` increes half current size ***asynchronizely***. Since, `ArrayList` increase size asynchronizely, it has better performance compare to `Vector` but not thread-safe.
+
+Task | ArrayList | Vector
+-------- | ------ | ---------
+Construction | | Vector v = new Vector()
+size, capacity | | size(), capacity() 
+Set | | set(int, Object), setElementAt(Object, int)
+Get | | elementAt(int)
+first/last | | firstElement(), lastElement()
+Add item | | add(Object), add(int, Object), addElement(Object)
+Remove item | | remove(int), remove(Object), removeElement(Object), removeElementAt(int)
+Searching | | contains(Object), indexOf(Object), indexOf(Object, int)
+Sorting | | sort()
+to array | | toArray()
+to string | | toString()
+
 ## Python
 * List represents Array in Python. Unlike C/C++/Java, declare List in Python using `[ ]` instead of `{ }`.
 * Python support many useful built-in functions to work with List: `len()`, `sort()`, `append()`, `insert()`, `pop()`, `del()`.
-* Items in List could in different types
+* Items in List could be in different types
 * List is mutable (i.e., items could be changed in-place)
 * Every collection type could be converted to list
+* List comprehension
 
 ```python
 >>> L = [123, 'abc', {"key": "value"}]
@@ -67,9 +87,26 @@ arr_set = list(set)
 arr_coll_key = list(coll.keys())
 arr_coll_val = list(coll.values())
 ```
+### List comprehension
+Comprehension is the shortcut that build a sequence from another sequence with one line of code
 
-*** Python Tuple***
+A list comprehension includes (from left to right):
+* An output expression
+* An loop expression
+* An condition (optional)
 
+```
+L = [1, 'a', 3, 'b', 5, 'd']
+squared_list = [ val**2 for val in L if isinstance(val, int) ]
+```
+In above example:
+* Output expression: `val**2`. The output expression could be a function call or a lambda
+* Loop expression: `for val in L`
+* Condition: `if isinstance(val, in)`
+
+***set comprehension*** and ***dictionary comprehension*** are constructed with similar way but using `{ }` instead of `[ ]`
+
+### Python Tuple
 * Python supports a special data structure similar to List called Tuple. Init a tuple using `( )`
 * Tuple is ***immutable*** while List is mutable
 * Access to Tuple usually using the index, while accessing to List use iterators.
