@@ -42,6 +42,24 @@ public static void main(String[] args){
 ```
 
 ## Python
+### stdin
+* `raw_input()` receive a line string from stdin
+* `input()` receive a line string from stdin and treat that as a Python statement.
+```python
+str1 = raw_input("Enter your input: ")
+print "Received input from raw_input() is : ", str1
+
+str2 = input("Enter your input: ")
+print "Received input from input() is : ", str2
+```
+
+Result:
+```
+Enter your input: 1+2
+Received input from raw_input() is :  Hello Python
+```
+
+### stdout
 * print() make a new line at the end as default. To make a new line in the middle of the text, use `\n`.
 ```pytnon
 print('a')
@@ -140,7 +158,9 @@ int main(int argc, char** argv) {
 ## C#
 ## Java
 ## Python
-
+Attributes | Description
+---- | ----
+r | (Default) open for reading only. Point to the beginning of the file
 Using `readlines()`
 ```python
 file1 = open('myfile.txt', 'r') 
