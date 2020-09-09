@@ -174,6 +174,57 @@ str(cust) # call __str__()
 print(cust) # call __str__()
 cust # call __repr__
 ```
+## Polymorphism
+***Liskov substitution principle (LSP)***: Baseclass should be interchangeable with any of its subclasses without altering any properties of the program.
 
+* Syntactically: function signatures are compatible: arguments, returned values
+* Semantically: the state of the object and the program remains consistent 
+  * subclass method doesn't strengthen input conditions
+  * subclass method doesn't weaken output conditions
+  * no additional exceptions
+* ***The ultimate rule:*** No LSP - No Inheritance
+
+***Violating LSP examples:***
+* Syntactic incompatibility:
+   * `BankAccount.withdraw()` requires 1 parameter but `CheckingAccount.withdraw()` requires 2. (But it's ok if the subclass has default value for the second parameter)
+* Subclass strengthening input conditions
+   * `BankAccount.withdraw()` accepts any amount, but `CheckingAccount.withdraw()` assumes that the amount is limited.
+* Subclass weakening output conditions
+   * `BankAccount.withdraw()` can only return positive balance or cause an error, but `CheckingAccount.withdraw()` can return negative balance.
+
+* Changing additional attributes in subclass's method
+* Throwing additional exceptions in the subclass's method.
+## Private attribute, private function
+* Use one underscore before method name to prevent that function is inherited
+* Use double underscore before attribute name to prevent that attribute is inherited
+* Use `@property` on a method whose name is exactly the name of the restricted attribute; return the internal attribute
+
+property | usage
+--------- | --------
+`@property` | use for the method that is called when the property's value is retrieved
+`@<attribute>.getter` | Use to set a new value for the internal attribute
+`@<attribute>.setter` | Use to set a new value for the internal attribute
+`@<attribute>.deleter` | Use for the method that is called when the property's is deleted using `del`
+
+```python
+class Employer:
+   def __init__(self, name, salary):
+      self._name, self._salary = name, salary
+
+  @property
+  def salary(self):
+     return self._salary
+
+  @salary.setter
+  def salary(self, new_salary):
+     if new_salary < 0:
+        raise ValueError("Invalid Salary")
+     self.salary = new_salary
+
+emp = Employee("Peter", 35000)
+# accessing the property
+emp.salary #call getter 35000
+emp.salary = 80000 # call setter
+```
 # Ruby
 # Javascript
