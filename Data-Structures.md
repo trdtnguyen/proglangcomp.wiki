@@ -24,7 +24,7 @@ first/last | | firstElement(), lastElement()
 Add item | | add(Object), add(int, Object), addElement(Object)
 Remove item | | remove(int), remove(Object), removeElement(Object), removeElementAt(int)
 Searching | | contains(Object), indexOf(Object), indexOf(Object, int)
-Sorting | | sort()
+Sorting | | sort(),  Collections.sort(arraylist, Collections.reverseOrder())
 to array | | toArray()
 to string | | toString()
 
