@@ -31,13 +31,19 @@ For output to stdout, use `System.out`
 import java.util.*;
 
 public static void main(String[] args){
-  Scanner scanner = new Scanner(System.in);
-  String myString = scanner.next();
-  int myInt = scanner.nextInt();
-  scanner.close();
-
-  System.out.println("myString is: " + myString);
-  System.out.println("myInt is: " + myInt);
+  try {
+     //suppose the input1.txt locates at the same directory with the main.java
+     File file = new File("src\\test\\input1.txt");
+     Scanner sc = new Scanner(file);
+     String str;	
+     while (sc.hasNextLine()){
+         str= sc.nextLine();
+         //handle str
+     }
+     sc.close();
+      } catch (Exception e) {
+	  System.out.println("ERROR - cannot open front.in ");
+      }
 }
 ```
 
