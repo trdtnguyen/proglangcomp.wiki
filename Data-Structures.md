@@ -3,6 +3,12 @@
 ## C++
 ## C#
 ## Java
+
+```java
+char lexeme[100]; // compile error
+char[] lexeme = new char[100]; //ok, fixed array declaration
+```
+
 * Java use `Vector` and `ArrayList` to represent arrays.
 * Both `Vector` and `ArrayList` implement array in their cores and are flexible size array.
 * Both are mutable.
