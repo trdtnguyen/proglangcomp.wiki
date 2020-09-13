@@ -28,6 +28,8 @@ Sorting | | sort(),  Collections.sort(arraylist, Collections.reverseOrder())
 to array | | toArray()
 to string | | toString()
 
+### Iterating through Java's collection
+
 ## Python
 * List represents Array in Python. Unlike C/C++/Java, declare List in Python using `[ ]` instead of `{ }`.
 * Python support many useful built-in functions to work with List: `len()`, `sort()`, `append()`, `insert()`, `pop()`, `del()`.
