@@ -35,6 +35,8 @@ public static void main(String[] args){
      //suppose the input1.txt locates at the same directory with the main.java
      File file = new File("src\\test\\input1.txt");
      Scanner sc = new Scanner(file);
+     //better version
+     Scanner sc= new Scanner(new FileInputStream("src\\input1.txt"));
      String str;	
      while (sc.hasNextLine()){
          str= sc.nextLine();
