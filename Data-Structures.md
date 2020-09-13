@@ -30,48 +30,48 @@ to string | | toString()
 
 ```java
 public static void main(String[]args){
-			Scanner sc = new Scanner(System.in);
-			//create list manually
-			List<String> list = new ArrayList<String>();
-			
-			list.add("Google");
-			list.add("Amazon");
-			list.add("Microsoft");
-			list.add("Oracle");
-			
-			// create list from constructor
-			List<String> list2 = Arrays.asList("Google", "Amazon", "Microsoft", "Oracle");
-			
-			//Get-Set
-			String str = list.get(2);
-			list.set(2, "Facebook");
-			
-			/*Various iterating methods*/
-			System.out.println("Method 1: Manualy for loop with int iterator");
-			for (int i = 0; i < list.size(); i++){
-				System.out.println(list.get(i));
-			}
-			
-			System.out.println("Method 2: New enhanced for loop");
-			//this is the most common method to loop through the collection
-			for (String temp : list){
-				System.out.println(temp);
-			}
-			
-			System.out.println("Method 3: Use iterator");
-			Iterator<String> it = list.iterator();
-			while (it.hasNext()){
-				System.out.println(it.next());
-			}
-			//sorting in ascending order (default)
-			Collections.sort(list);
-			
-			//sorting in descending order
-			Collections.sort(list, Collections.reverseOrder());
-			
-			//searching
-			boolean isExisted = list.contains("Microsoft");
-			
+		Scanner sc = new Scanner(System.in);
+		//create list manually
+		List<String> list = new ArrayList<String>();
+
+		list.add("Google");
+		list.add("Amazon");
+		list.add("Microsoft");
+		list.add("Oracle");
+
+		// create list from constructor
+		List<String> list2 = Arrays.asList("Google", "Amazon", "Microsoft", "Oracle");
+
+		//Get-Set
+		String str = list.get(2);
+		list.set(2, "Facebook");
+
+		/*Various iterating methods*/
+		System.out.println("Method 1: Manualy for loop with int iterator");
+		for (int i = 0; i < list.size(); i++){
+			System.out.println(list.get(i));
+		}
+
+		System.out.println("Method 2: New enhanced for loop");
+		//this is the most common method to loop through the collection
+		for (String temp : list){
+			System.out.println(temp);
+		}
+
+		System.out.println("Method 3: Use iterator");
+		Iterator<String> it = list.iterator();
+		while (it.hasNext()){
+			System.out.println(it.next());
+		}
+		//sorting in ascending order (default)
+		Collections.sort(list);
+
+		//sorting in descending order
+		Collections.sort(list, Collections.reverseOrder());
+
+		//searching
+		boolean isExisted = list.contains("Microsoft");
+
 	}
 ```
 
