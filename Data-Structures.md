@@ -173,6 +173,33 @@ print(t2[1]) # access an items in tuple using index
 sorted(t2, reverse=True) # noted that sorted() return List
 t2.sort() # Error, Tuple doesn't have build-in sort()
 ```
+### Counting a pattern in list
+Using `count()`
+```python
+lst.count(search_term)
+```
+Finding a word in a sentence that has the largest number of character appear.
+```python
+sentence = input("Type anything")
+words = sentence.split(' ') 
+max_word_count = 0 
+ max_word = ""
+ for word in words:
+     max_char_count = 0 
+ 
+     for char in word:
+         count = word.count(char)
+         if (max_char_count < count):
+             max_char_count = count
+     #we have max_char_count for the most frequency letter in this word
+     if max_word_count < max_char_count:
+         max_word_count = max_char_count
+         max_word = word
+ 
+ print(max_word)
+
+```
+
 ## Ruby
 ## Javascript
 
