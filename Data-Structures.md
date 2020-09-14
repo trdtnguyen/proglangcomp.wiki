@@ -126,6 +126,8 @@ cars.sort(key=myFunc)
 True
 >> 5 in A
 False
+>>> A.index(2) #return the index of an item in the list
+1
 ```
 ### Convert collection to list
 ```python
