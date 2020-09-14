@@ -3,16 +3,25 @@
 ## C++
 ## C#
 ## Java
-
+### Typical array
 ```java
-char lexeme[100]; // compile error
-char[] lexeme = new char[100]; //ok, fixed array declaration
+import java.util.Arrays;
+import java.util.Collections;
+
+public static void main(String[] args){
+   char lexeme[100]; // compile error
+   char[] lexeme = new char[100]; //ok, fixed array declaration
+   int [] int_arr = [1, 5, 2, 4, 3];
+
+   Arrays.sort(int_arr); //ascending sort
+   Arrays.sort(int_arr, Collections.reverseOrder()); //descending sort   
+}
 ```
 
 * Java use `Vector` and `ArrayList` to represent arrays.
 * Both `Vector` and `ArrayList` implement array in their cores and are flexible size array.
 * Both are mutable.
-* The key difference between them is the way each increase size when become full. `Vector` increases double current size ***synchronizely*** while `ArrayList` increes half current size ***asynchronizely***. Since, `ArrayList` increase size asynchronizely, it has better performance compare to `Vector` but not thread-safe.
+* The key difference between them is the way each increase size when become full. `Vector` increases double current size ***synchronizely*** while `ArrayList` increas half current size ***asynchronizely***. Since, `ArrayList` increase size asynchronizely, it has better performance compare to `Vector` but not thread-safe.
 
 Task | ArrayList | Vector
 -------- | ------ | ---------
