@@ -250,5 +250,18 @@ To sort by value, assign lambda function to key parameter in sorted() function
 >>> S2 = sorted(D.items(), key=lambda x: x[1], reverse = True) # Sorted by value
 [('key3', 1), ('key1', 3), ('key2', 4)]
 ```
+
+### Create dictionary from list
+Create a dictionary from a given list with keys:values are items in list and their frequency, respectively.
+```python
+nums = [2, 3, 2, 3, 1, 5, 5, 4]
+#Using dictionary comprehension and count()
+d = {x:nums.count(x) for x in nums}
+```
+Result:
+```
+{2: 2, 3: 2, 1: 1, 5: 2, 4: 1}
+```
+
 ## Ruby
 ## Javascript
