@@ -19,6 +19,7 @@
    * Define Class method without self parameter. 
    * Class method must not modify instance attributes (those with self.).
    * Have `@classmethod` mark at the beginning of the function
+   * Always has `cls` as the first parameter.
 * ***Static method***
    * Start with `@staticmethod`
    * Can't modify both instance attributes and class attributes
