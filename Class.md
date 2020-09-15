@@ -70,6 +70,30 @@ print(bd.year)
 print(bd.month)
 print(bd.day)
 ```
+## Example
+```python
+class Pizza:
+  def __init__(self, radius, ingredients):
+     self.ingredients = ingredients
+     self.radius = radius
+
+  def __repr__(self):
+      return f'Pizza({self.ingredients})'
+
+  @classmethod
+  def margherita(cls):
+      return cls(['cheese', 'tomatoes'])
+  
+  @classmethod
+  def prosciutto(cls):
+      return cls(['cheese', 'tomatoes', 'ham', 'mushrooms'])
+  
+  def area(self):
+     return self._cricle_are(self.radius)
+  @staticmethod
+  def _circle_area(r):
+     return r ** 2 * math.pi
+```
 ### Inheritance
 ```python
 class BankAccount:
@@ -244,5 +268,6 @@ emp = Employee("Peter", 35000)
 emp.salary #call getter 35000
 emp.salary = 80000 # call setter
 ```
+
 # Ruby
 # Javascript
