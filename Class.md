@@ -4,8 +4,25 @@
 * An instance attribute is created when it is first assigned a value. Named with all lowercase (e.g., `score`)
 * An instance method has at least one parameter i.e., self. Named with all lowercase and underscore (e.g., `get_score()`).
 * We can name `self` to any name we want but it is not recommended
-* Class attribute = global variable. Declare and assign Class attributes inside the class body without using `self.`
-* Class method = global method. Define Class method without self parameter. Class method must not modify instance attributes (those with self.).
+* ***Instance attribute:*** 
+   * Attribute of an instance. 
+   * Different instances have different attributes even though the attributes have the same name.
+* ***Instance method***: 
+   * Always has `self` as the first parameter. 
+   * Can modify both instance attributes and class attributes.
+* ***Class attribute*** 
+   * Global variables. 
+   * Declare and assign Class attributes inside the class body without using `self.` 
+   * Each instance has its own copy of Class attribute.
+* ***Class method*** 
+   * global method
+   * Define Class method without self parameter. 
+   * Class method must not modify instance attributes (those with self.).
+   * Have `@classmethod` mark at the beginning of the function
+* ***Static method***
+   * Start with `@staticmethod`
+   * Can't modify both instance attributes and class attributes
+   * No parameter
 
 Empty class
 ```python
