@@ -1,6 +1,44 @@
 # stdin - stdout
 ## C
 Use `scanf()` and `printf()` 
+
+```c
+#include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ 
+ #define MAX_LENGTH 1000
+ int main(int argc, char** argv){
+ 
+     FILE *fp = fopen(argv[1],"r");
+     int numbers[MAX_LENGTH];
+     int count = 0;
+ 
+     while(!feof(fp) && count < MAX_LENGTH) {
+         //read numbers from file
+         int tem;
+         fscanf(fp, "%d", &tem);
+         numbers[count] = tem;
+         count++;
+      }   
+ 
+      for (int i = 0; i < count; i++){
+          for (int j = 0; j < count - i - 1; j++){
+              if(numbers[j] > numbers[j+1]){
+                  //swap two items
+                  int temp = numbers[j];
+                  numbers[j] = numbers[j+1];
+                  numbers[j+1] = temp;
+              }   
+          }   
+      }   
+      printf("%d", numbers[0]);
+      for (int i = 1; i < count; i++){
+          printf(" %d", numbers[i]);                                                                                                                                                                              
+      }   
+     return 0;
+ }
+```
 ## C++
 Use `cin` and `cout` for getting value and putting value from stdin and to stdout, respectively.
 
