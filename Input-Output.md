@@ -200,7 +200,70 @@ int main(int argc, char** argv) {
      return 0;
  }
 ```
+Write to file
+```c
+#include<iostream>
+#include<fstream>
+using namespace std;
 
+//Function prototype
+void getEmployeeInfor(int& ID, double& rate, double& hours);
+double calcWage(double rate, double hours);
+void printWages(ofstream& outFile, int ID, double rate, double hours, double wages);
+
+int main()
+{
+    int ID;
+    double rate, hours, wages;
+    char user;
+
+    ofstream outFile;
+    outFile.open("employeeWages.dat");
+    do
+    {
+        getEmployeeInfor(ID, rate, hours);
+        wages = calcWage(rate, hours);
+        printWages(outFile, ID, rate, hours, wages);
+
+        cout << "Do you want to calculate another employee's gross wage?";
+        cin >> user;
+    } while (user == 'y' || user == 'Y');
+    cout << "The result is reported to the file 'employeeWages.dat'." << endl;
+
+    outFile.close();
+}
+
+void getEmployeeInfor(int& ID, double& rate, double& hours)
+{
+    cout << " Enter an employee's information by order of ID: " << endl;
+    cin >> ID >> rate >> hours;
+    if (ID < 0 || rate < 0 || hours < 0)
+    {
+        cout << " You must enter a non negative valve. Try again!" << endl;
+    }
+}
+
+double calcWage(double rate, double hours)
+{
+    double wages;
+    wages = rate * hours;
+    return wages;
+}
+
+void printWages(ofstream& outFile, int ID, double rate, double hours, double wages)
+{
+
+    outFile << setw(10) << "ID" << setw(20) << "Hourly Rate"
+        << setw(15) << "Hours" << setw(20) << "Wage" << endl;
+    outFile << "------------------------------------"
+        << "-----------------------------" << endl;
+
+    outFile << fixed << setprecision(2);
+    outFile << setw(10) << ID << setw(20) << rate
+        << setw(15) << hours << setw(20) << wages << endl;
+
+}
+```
 ## C#
 ## Java
 ## Python
