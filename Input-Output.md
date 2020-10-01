@@ -148,6 +148,81 @@ print(s_val.center(40,'#'))
 
 # File IO
 ## C
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX_CHAR 1024
+int main(int argc, char *argv[])
+{
+  char line[MAX_CHAR];
+  int totalgbLine = 0;
+  int totalgbWord = 0;
+  int totalgbCharacter = 0;
+
+  int totalLine = 0;
+  int totalWord = 0;
+  int totalCharacter = 0;
+
+  if (argc < 2)
+  {
+    printf("my_wc: [option...] [file...]  ");
+    exit(0);
+  }
+  FILE *fp;
+  for (int i = 1; i < argc; i++)
+  {
+    fp = fopen(argv[i], "r");
+    if (fp == NULL)
+    {
+      printf("my_wc: cannot open file");
+      exit(1);
+    }
+    while (fgets(line, 1000, fp))
+    {
+      totalLine++;
+      int lineWordCount = 0;
+      int lineCharacterCount = 0;
+      //test print out each line in the file
+      //printf("%s", line);
+      for (int i = 0; i <= strlen(line); i++)
+      {
+        if (line[i] == '\0')
+        {
+          //end line
+          break;
+        }
+        if (line[i] == ' ')
+        {
+          //white space
+          //increase word count
+          lineWordCount++;
+        }
+        else
+        {
+          //this is a character, increase the character count
+          lineCharacterCount++;
+        }
+      } //end for
+      //We sum up to the total count
+      totalWord += lineWordCount;
+      totalCharacter += lineCharacterCount;
+    }
+    fclose(fp);
+    //Now print the result
+    printf("%s %d %d %d\n", argv[i], totalLine, totalWord, totalCharacter);
+
+    totalgbLine += totalLine;
+    totalgbWord += totalWord;
+    totalgbCharacter += totalCharacter;
+
+    //next file (if any)
+  }
+
+  printf("%d %d %d\n", totalgbLine, totalgbWord, totalgbCharacter);
+  return 0;
+}
+```
 ## C++
 Use `ifstream` object and `ofstream` object for input and output, respectively.
 
