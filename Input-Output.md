@@ -103,6 +103,9 @@ int_val = int(input())
 
 #multiple input in one line
 input_vals = input().rstrip().split()
+
+# Get multiple int in one line
+int_arr = list(map(int, input().rstrip().split()))
 ```
 
 Result:
