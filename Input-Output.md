@@ -97,6 +97,12 @@ print "Received input from raw_input() is : ", str1
 
 str2 = input("Enter your input: ")
 print "Received input from input() is : ", str2
+
+#cast type
+int_val = int(input())
+
+#multiple input in one line
+input_vals = input().rstrip().split()
 ```
 
 Result:
