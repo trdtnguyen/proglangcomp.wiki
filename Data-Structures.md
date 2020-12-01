@@ -36,7 +36,7 @@ Searching | | contains(Object), indexOf(Object), indexOf(Object, int)
 Sorting | | sort(),  Collections.sort(arraylist, Collections.reverseOrder())
 to array | | toArray()
 to string | | toString()
-
+clone || clone()
 ```java
 public static void main(String[]args){
 		Scanner sc = new Scanner(System.in);
@@ -48,12 +48,14 @@ public static void main(String[]args){
 		list.add("Microsoft");
 		list.add("Oracle");
 
-		// create list from constructor
+		// create list from the constructor
 		List<String> list2 = Arrays.asList("Google", "Amazon", "Microsoft", "Oracle");
+                // create a list from cloning the exist list
+                ArrayList<String> list3 = (ArrayList<String>)list.clone();
 
 		//Get-Set
-		String str = list.get(2);
-		list.set(2, "Facebook");
+		String str = list.get(2); //get an item at index
+		list.set(2, "Facebook"); //set an item at index to an input value
 
 		/*Various iterating methods*/
 		System.out.println("Method 1: Manualy for loop with int iterator");
