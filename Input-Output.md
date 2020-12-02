@@ -146,6 +146,10 @@ val1 is: 123 val2 is: string_test
 val1 is: 123 val2 is: string_test
 val1 is: string_test val2 is: 123
 ```
+* Format decimal places
+```
+print('The total sales is ${:.2f}'.format(total_sales))
+```
 * Align string
 ```python
 s_val = 'string_test'
