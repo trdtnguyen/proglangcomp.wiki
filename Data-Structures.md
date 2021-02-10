@@ -290,7 +290,7 @@ def postOrder(root):
     for node in visit_lst:
         print(node.info, end = " ")
 ```
-*Heigh of binary tree:*
+***Height of binary tree:***
 
 ```
 def height(root):
