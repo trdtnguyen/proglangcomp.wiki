@@ -290,6 +290,29 @@ def postOrder(root):
     for node in visit_lst:
         print(node.info, end = " ")
 ```
+*Heigh of binary tree:*
+
+```
+def height(root):
+    h = 0
+    queue = [root]
+    root.level = 0
+    while len(queue) > 0:
+        # get tail of queue
+        node = queue.pop()
+        # updates h
+        if h < node.level:
+            h = node.level
+        # set level for node's children and put them into head of queue
+        if node.left is not None:
+            node.left.level = node.level + 1
+            queue.insert(0, node.left)
+        if node.right is not None:
+            node.right.level = node.level + 1
+            queue.insert(0, node.right)
+    return h
+```
+
 ## Ruby
 ## Javascript
 
