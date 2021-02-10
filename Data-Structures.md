@@ -222,7 +222,6 @@ self.right (the right child of the node)
 self.info (the value of the node)
 """
 def inOrder(root):
-    #Write your code here
     visited_lst = []
     stack = [root]
     while len(stack) > 0:
@@ -240,25 +239,39 @@ def inOrder(root):
         print(node.info, end=" ")
 ```
 ***Pre-order***
+Sample Input:
+```
+    1
+      \
+       2
+        \
+         5
+        /  \
+       3    6
+        \
+         4  
+```
+Sample output:
+```
+1 2 5 3 4 6 
+```
+
 ```python
 def preOrder(root):
-    #Write your code here
-    queue = [root]
-    while len(queue) > 0:
-        node = queue[0]
-        queue.remove(node)
+    stack = [root]
+    while len(stack) > 0:
+        node = stack.pop()
         
         print(node.info, end = " ")
         
         if node.right is not None:
-            queue.insert(0,node.right)
+            stack.append(node.right)
         if node.left is not None:
-            queue.insert(0, node.left)
+            stack.append(node.left)
 ```
 ***Post-order***
 ```
 def postOrder(root):
-    #Write your code here
     visit_lst = []
     stack = [root]
     while len(stack) > 0:
