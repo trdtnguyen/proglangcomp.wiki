@@ -213,6 +213,26 @@ max_word_count = 0
 
 ```
 ### Tree Travel
+
+Sample Input:
+```
+    1
+      \
+       2
+        \
+         5
+        /  \
+       3    6
+        \
+         4  
+```
+Sample output:
+```
+In-order: 1 2 3 4 5 6
+Pre-order: 1 2 5 3 4 6 
+Post-order: 4 3 6 5 2 1
+```
+
 ***In-order***
 ```python
 """
@@ -239,22 +259,7 @@ def inOrder(root):
         print(node.info, end=" ")
 ```
 ***Pre-order***
-Sample Input:
-```
-    1
-      \
-       2
-        \
-         5
-        /  \
-       3    6
-        \
-         4  
-```
-Sample output:
-```
-1 2 5 3 4 6 
-```
+
 
 ```python
 def preOrder(root):
@@ -270,7 +275,7 @@ def preOrder(root):
             stack.append(node.left)
 ```
 ***Post-order***
-```
+```python
 def postOrder(root):
     visit_lst = []
     stack = [root]
