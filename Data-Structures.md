@@ -212,7 +212,49 @@ max_word_count = 0
  print(max_word)
 
 ```
-
+### Tree Travel
+***In-order***
+```python
+"""
+Node is defined as
+self.left (the left child of the node)
+self.right (the right child of the node)
+self.info (the value of the node)
+"""
+def inOrder(root):
+    #Write your code here
+    visited_lst = []
+    stack = [root]
+    while len(stack) > 0:
+        node = stack.pop()
+        if node.right is not None and node.right not in stack:
+            stack.append(node.right)
+            
+        if node.left is not None and node.left not in visited_lst:
+            stack.append(node)
+            stack.append(node.left)
+        else:
+            visited_lst.append(node)
+    
+    for node in visited_lst:
+        print(node.info, end=" ")
+```
+***Pre-order***
+```python
+def preOrder(root):
+    #Write your code here
+    queue = [root]
+    while len(queue) > 0:
+        node = queue[0]
+        queue.remove(node)
+        
+        print(node.info, end = " ")
+        
+        if node.right is not None:
+            queue.insert(0,node.right)
+        if node.left is not None:
+            queue.insert(0, node.left)
+```
 ## Ruby
 ## Javascript
 
