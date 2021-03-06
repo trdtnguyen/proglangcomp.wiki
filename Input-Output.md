@@ -59,6 +59,37 @@ int main (int argc, char** argv) {
   cout << "myString is " << myString << endl;
 }
 ```
+
+* Two decimal places:
+```
+cout << setprecision(2) << fixed << double_val << endl;
+```
+
+* Get a line input and parse each value. Using istringstream
+```c++
+#include <iostream>
+#include <iomanip>
+#include <fstream>
+using namespace std;
+int main()
+{
+    string line; //get input
+    //create file object and open the file
+    ofstream outFile;
+    outFile.open("Introductory19.txt", ios::app);
+    if (outFile.is_open())
+    {
+        cout << "Enter record in format customerid name: ";
+        getline(cin, line);
+        istringstream iss(line);
+        iss >> customerid >> customer_name;
+        cout << coustmerid << " " << customer_name;
+
+        outFile.close();
+    }
+}
+```
+
 ## C#
 ## Java
 For getting value from `stdin`, use `Scanner` class in `java.until`.
