@@ -17,3 +17,9 @@ l = reduce(compute_lcm, l)
 print(g)
 print(l)
 ```
+
+## Check n is power of 2
+```
+def isPowerOf2(n):
+   return ( (n & (n - 1)) == 0)
+```
